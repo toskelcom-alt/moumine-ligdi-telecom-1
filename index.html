@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Découvrez et commandez les produits de MOUMINE LIGDI TÉLÉCOM.">
+  <title>MOUMINE LIGDI TÉLÉCOM</title><link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/">MOUMINE <span>LIGDI</span> TÉLÉCOM</a>
+  <nav><a class="admin-link" href="#catalogue">Boutique</a><button id="cartOpen" class="cart-button">Panier <b id="cartCount">0</b></button><a class="admin-link" href="/admin.html">Admin</a></nav>
+</header>
+<main>
+  <section class="hero">
+    <p class="eyebrow">VOTRE BOUTIQUE EN LIGNE</p>
+    <h1>La technologie à <span>votre portée.</span></h1>
+    <p>Découvrez nos produits, comparez les prix et commandez simplement.</p>
+    <a class="primary-btn" href="#catalogue">Découvrir la boutique</a>
+  </section>
+  <section id="catalogue" class="catalogue">
+    <div class="section-heading"><div><p class="eyebrow">NOTRE SÉLECTION</p><h2>Nos produits</h2></div>
+      <input id="search" type="search" placeholder="Rechercher un produit…" aria-label="Rechercher">
+    </div>
+    <div id="products" class="product-grid"><p>Chargement des produits…</p></div>
+  </section>
+</main>
+<div id="cartDrawer" class="drawer" aria-hidden="true">
+  <div class="drawer-panel">
+    <div class="drawer-heading"><h2>Votre panier</h2><button id="cartClose" class="icon-button" aria-label="Fermer">×</button></div>
+    <div id="cartItems"></div>
+    <div class="cart-total">Total : <strong id="cartTotal">0 FCFA</strong></div>
+    <button id="checkoutOpen" class="primary-btn full">Passer la commande</button>
+  </div>
+</div>
+<div id="checkoutModal" class="modal" aria-hidden="true">
+  <div class="modal-panel">
+    <div class="drawer-heading"><h2>Finaliser la commande</h2><button id="checkoutClose" class="icon-button" aria-label="Fermer">×</button></div>
+    <p class="muted">Aucun compte client n'est nécessaire. Indiquez vos coordonnées pour que la boutique puisse vous contacter.</p>
+    <form id="checkoutForm">
+      <label>Nom complet<input name="customerName" required maxlength="100" autocomplete="name"></label>
+      <label>Numéro de téléphone<input name="customerPhone" required maxlength="30" inputmode="tel" autocomplete="tel" placeholder="Ex. 70 00 00 00"></label>
+      <label>Adresse de livraison / quartier<textarea name="deliveryAddress" rows="2" maxlength="500" placeholder="Facultatif"></textarea></label>
+      <label>Moyen de paiement<select name="paymentMethod" required>
+        <option value="cash_on_delivery">Paiement à la livraison</option>
+        <option value="orange_money">Orange Money</option>
+        <option value="moov_money">Moov Money</option>
+        <option value="wave">Wave</option>
+      </select></label>
+      <p class="payment-note">Pour Orange Money ou Moov Money, la boutique vous communiquera les instructions de paiement après confirmation. Aucun paiement automatique n'est encore connecté.</p>
+      <button class="primary-btn full">Confirmer la commande</button><p id="checkoutMessage" role="status"></p>
+    </form>
+  </div>
+</div>
+<footer>
+  <strong>MOUMINE LIGDI TÉLÉCOM</strong>
+  <div class="footer-contact">
+    <a href="tel:+22664384985">Appel direct : +226 64 38 49 85</a>
+    <a href="https://wa.me/22672642190" target="_blank" rel="noopener noreferrer">WhatsApp : +226 72 64 21 90</a>
+    <a id="tiktokLink" href="#" target="_blank" rel="noopener noreferrer" hidden aria-label="TikTok">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.6 7.1a6.7 6.7 0 0 1-4.1-1.4v9.1a6.2 6.2 0 1 1-6.2-6.2c.4 0 .8 0 1.2.1v3.4a2.9 2.9 0 1 0 1.9 2.7V2h3.4c.2 2.2 1.8 4 3.8 4.5v.6Z"/></svg>
+      TikTok
+    </a>
+  </div>
+  © <span id="year"></span> — Tous droits réservés.
+</footer>
+<script src="/app.js"></script>
+</body></html>

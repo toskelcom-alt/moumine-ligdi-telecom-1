@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Administration — MOUMINE LIGDI TÉLÉCOM</title><link rel="stylesheet" href="/style.css"></head>
+<body><header class="topbar"><a class="brand" href="/">MOUMINE <span>LIGDI</span> TÉLÉCOM</a><a class="admin-link" href="/">Voir la boutique</a></header>
+<main class="admin-main"><section class="admin-panel">
+<p class="eyebrow">ESPACE PRIVÉ</p><h1>Administration</h1>
+<div id="loginBox"><p>Connectez-vous pour gérer les produits.</p>
+<form id="loginForm"><label>Mot de passe administrateur<input name="password" type="password" required autocomplete="current-password"></label><button class="primary-btn">Se connecter</button></form></div>
+<div id="manager" hidden>
+<div class="admin-title"><h2>Publier un produit</h2><button id="logout" class="secondary-btn">Déconnexion</button></div>
+<form id="productForm" enctype="multipart/form-data">
+<label>Nom du produit<input name="name" required maxlength="120" placeholder="Ex. Téléphone Android"></label>
+<label>Prix (FCFA)<input name="price" type="number" min="0" step="1" required placeholder="Ex. 75000"></label>
+<label>Catégorie<input name="category" maxlength="60" placeholder="Téléphones, accessoires…"></label>
+<label>Description<textarea name="description" rows="4" placeholder="Décrivez le produit…"></textarea></label>
+<label>Photos et vidéos (6 fichiers maximum, 50 Mo chacun)<input name="media" type="file" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm" multiple></label>
+<button class="primary-btn">Publier le produit</button><p id="formMessage" role="status"></p>
+</form>
+<h2 class="listed-title">Commandes reçues</h2><div id="adminOrders"></div>
+<h2 class="listed-title">Gestion des cadeaux TICKET PROMO</h2>
+<p class="muted">Seuil automatique : 15 000 FCFA par commande. Tu attribues personnellement un cadeau à chaque ticket admissible.</p>
+<form id="giftForm" enctype="multipart/form-data">
+<label>Nom du cadeau<input name="name" required maxlength="120" placeholder="Ex. Écouteurs Bluetooth"></label>
+<label>Description<textarea name="description" rows="2" maxlength="500" placeholder="Détails du cadeau…"></textarea></label>
+<label>Quantité disponible<input name="stock" type="number" min="0" step="1" required value="1"></label>
+<label>Valeur estimée (FCFA)<input name="value" type="number" min="0" step="1" value="0"></label>
+<label>Photo du cadeau<input name="image" type="file" accept="image/jpeg,image/png,image/webp,image/gif"></label>
+<button class="primary-btn">Ajouter le cadeau</button><p id="giftMessage" role="status"></p>
+</form>
+<h3 class="listed-title">Cadeaux enregistrés</h3><div id="adminGifts"></div>
+<h3 class="listed-title">Tickets à attribuer et historique</h3><div id="adminTickets"></div>
+<h2 class="listed-title">Produits publiés</h2><div id="adminProducts"></div>
+</div></section></main><footer>MOUMINE LIGDI TÉLÉCOM</footer><script src="/admin.js"></script></body></html>
